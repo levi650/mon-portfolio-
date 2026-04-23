@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fatima-Zahra Boutil | Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@600;700;800&display=swap');
+
+    :root {
+      --bg: #080810;
+      --bg-card: #0f0f1a;
+      --glass: rgba(255, 255, 255, 0.03);
+      --cyan: #00F5FF;
+      --lime: #AAFF00;
+      --text: #E8E8FF;
+      --muted: #4A5568;
+      --border: rgba(0, 245, 255, 0.2);
+      --shadow-cyan: 0 0 24px rgba(0, 245, 255, 0.35);
+      --shadow-lime: 0 0 24px rgba(170, 255, 0, 0.35);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: radial-gradient(circle at 15% 20%, rgba(0, 245, 255, 0.08), transparent 38%),
+                  radial-gradient(circle at 80% 0%, rgba(170, 255, 0, 0.05), transparent 32%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      letter-spacing: 0.01em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .boot {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .boot.hidden { opacity: 0; visibility: hidden; }
+
+    .boot pre {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--lime);
+      font-size: clamp(0.95rem, 2.4vw, 1.25rem);
+      text-shadow: var(--shadow-lime);
+      white-space: pre-wrap;
+      width: min(720px, 88vw);
+      min-height: 130px;
+    }
+
+    .boot-progress {
+      width: min(620px, 84vw);
+      margin-top: 0.9rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: rgba(232, 232, 255, 0.8);
+      font-size: 0.8rem;
+    }
+
+    .boot-track {
+      margin-top: 0.45rem;
+      height: 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .boot-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--lime));
+      box-shadow: var(--shadow-cyan);
+      transition: width 0.2s ease;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background: rgba(8, 8, 16, 0.65);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.02em;
+      text-shadow: var(--shadow-cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      list-style: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      opacity: 0.85;
+      transition: 0.25s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--cyan);
+      text-shadow: var(--shadow-cyan);
+      opacity: 1;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-links a:hover::before,
+    .nav-links a.active::before {
+      content: '> ';
+      color: var(--lime);
+    }
+
+    .menu-btn {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      padding: 0.45rem 0.75rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      padding: 0.45rem 0.75rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 8, 16, 0.97);
+      z-index: 1200;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.35s ease;
+    }
+
+    .mobile-menu.open { opacity: 1; pointer-events: auto; }
+
+    .mobile-menu ul { list-style: none; text-align: center; }
+    .mobile-menu li { margin: 1.1rem 0; }
+
+    .mobile-menu a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    section {
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+      padding: 95px 0;
+      scroll-margin-top: 88px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(300px, 460px) minmax(320px, 560px);
+      grid-template-areas: "photo content";
+      align-items: center;
+      justify-content: center;
+      column-gap: clamp(1rem, 2.8vw, 2rem);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero-three {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.03),
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      mix-blend-mode: soft-light;
+      opacity: 0.25;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    #heroParallax {
+      grid-area: content;
+      justify-self: start;
+      max-width: 560px;
+      width: 100%;
+    }
+
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.045;
+      background-image: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.85) 0.55px, transparent 0.6px);
+      background-size: 3px 3px;
+      mix-blend-mode: soft-light;
+    }
+
+    .hero-meta {
+      margin-top: 1rem;
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 999px;
+      padding: 0.3rem 0.6rem;
+      color: rgba(232, 232, 255, 0.85);
+    }
+
+    .hero-label {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--lime);
+      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      margin-bottom: 0.65rem;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 9vw, 6.2rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .typing-role {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyan);
+      min-height: 1.75rem;
+      margin-bottom: 1rem;
+      text-shadow: var(--shadow-cyan);
+    }
+
+    .tagline {
+      color: rgba(232, 232, 255, 0.9);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      max-width: 52ch;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text);
+      padding: 0.75rem 1.1rem;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      transition: 0.25s ease;
+    }
+
+    .btn.primary {
+      border-color: rgba(0, 245, 255, 0.45);
+      color: var(--cyan);
+      box-shadow: var(--shadow-cyan);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 245, 255, 0.2);
+    }
+
+    .hero-social {
+      margin-top: 1.2rem;
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .social-pill {
+      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.4rem 0.8rem;
+      color: var(--text);
+      background: var(--glass);
+      font-size: 0.8rem;
+    }
+
+    .photo-shell {
+      grid-area: photo;
+      position: relative;
+      width: min(460px, 90vw);
+      aspect-ratio: 0.85;
+      margin-inline: 0;
+      justify-self: end;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring,
+    .ring-two {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      filter: drop-shadow(0 0 14px rgba(0, 245, 255, 0.35));
+      clip-path: polygon(18% 2%, 84% 0, 100% 22%, 96% 83%, 72% 100%, 18% 96%, 0 78%, 2% 20%);
+      animation: spin 18s linear infinite;
+    }
+
+    .ring-two {
+      width: 84%;
+      height: 84%;
+      border-color: rgba(170, 255, 0, 0.35);
+      filter: drop-shadow(0 0 14px rgba(170, 255, 0, 0.3));
+      animation-duration: 12s;
+      animation-direction: reverse;
+    }
+
+    .photo-frame {
+      width: 82%;
+      height: 82%;
+      background: linear-gradient(130deg, rgba(0, 245, 255, 0.12), rgba(170, 255, 0, 0.08));
+      border: 1px solid var(--border);
+      clip-path: polygon(20% 4%, 80% 0, 100% 20%, 96% 82%, 68% 100%, 18% 94%, 0 76%, 2% 18%);
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-cyan);
+      display: grid;
+      place-items: center;
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      filter: contrast(1.08) saturate(1.06) brightness(1.06);
+    }
+
+    .section-title {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyan);
+      margin-bottom: 1.2rem;
+      text-shadow: var(--shadow-cyan);
+    }
+
+    .terminal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-cyan);
+      backdrop-filter: blur(6px);
+      overflow: hidden;
+    }
+
+    .terminal-top {
+      display: flex;
+      gap: 0.4rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(232, 232, 255, 0.25);
+    }
+
+    .about-body { padding: 1.35rem 1.1rem 1.5rem; }
+
+    .typed-bio {
+      min-height: 108px;
+      color: rgba(232, 232, 255, 0.9);
+      margin-bottom: 1.25rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .stat {
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 0.8rem;
+      background: rgba(255, 255, 255, 0.02);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      color: var(--lime);
+      text-shadow: var(--shadow-lime);
+    }
+
+    .stat-label {
+      color: rgba(232, 232, 255, 0.72);
+      font-size: 0.85rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .skill-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .skill-group h3 {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--lime);
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+
+    .badge {
+      padding: 0.35rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      background: rgba(255, 255, 255, 0.02);
+      transition: 0.22s ease;
+    }
+
+    .badge::before { content: '[ '; color: var(--lime); }
+    .badge::after { content: ' ]'; color: var(--lime); }
+
+    .badge:hover {
+      background: rgba(0, 245, 255, 0.16);
+      box-shadow: var(--shadow-cyan);
+      transform: translateY(-2px);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      perspective: 1000px;
+    }
+
+    .commit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+      transition: 0.28s ease;
+      transform-style: preserve-3d;
+    }
+
+    .commit-card:hover {
+      box-shadow: var(--shadow-cyan);
+      border-color: rgba(0, 245, 255, 0.45);
+      transform: translateY(-6px);
+    }
+
+    .commit-head {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--lime);
+      font-size: 0.8rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .commit-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: rgba(232, 232, 255, 0.8);
+      margin-bottom: 0.45rem;
+    }
+
+    .commit-desc {
+      color: rgba(232, 232, 255, 0.9);
+      margin: 0.7rem 0;
+      min-height: 76px;
+    }
+
+    .commit-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .commit-actions a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.6rem;
+      color: var(--cyan);
+    }
+
+    .commit-actions .disabled {
+      color: rgba(232, 232, 255, 0.45);
+      border-color: rgba(255, 255, 255, 0.12);
+      cursor: not-allowed;
+    }
+
+    .timeline {
+      position: relative;
+      margin-left: 0.5rem;
+      padding-left: 1.1rem;
+      border-left: 2px solid rgba(0, 245, 255, 0.45);
+      box-shadow: -4px 0 16px rgba(0, 245, 255, 0.15);
+    }
+
+    .timeline-item {
+      margin-bottom: 1.1rem;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: 0.45s ease;
+    }
+
+    .timeline-item.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-role { font-weight: 700; }
+
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      color: rgba(232, 232, 255, 0.65);
+      font-size: 0.82rem;
+      margin: 0.2rem 0 0.5rem;
+    }
+
+    .qr-wrap {
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .qr-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      width: min(320px, 92vw);
+      box-shadow: var(--shadow-cyan);
+      position: relative;
+    }
+
+    .qr-ring {
+      position: absolute;
+      inset: -10px;
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      border-radius: 22px;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    .qr-card img {
+      width: 200px;
+      height: 200px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin: 0.8rem auto;
+      display: block;
+    }
+
+    .contact-box {
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.3rem;
+    }
+
+    .email-link {
+      display: inline-block;
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyan);
+      text-shadow: var(--shadow-cyan);
+      margin: 0.5rem 0 1rem;
+      word-break: break-word;
+    }
+
+    footer {
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+      padding: 1.3rem 0 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      color: rgba(232, 232, 255, 0.8);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      animation: blink 0.9s steps(2) infinite;
+      color: var(--lime);
+    }
+
+    .to-top {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.28rem 0.65rem;
+      color: var(--cyan);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: 0.55s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
+
+    @keyframes blink {
+      to { opacity: 0; }
+    }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 80px; }
+      .hero-actions, .hero-social { justify-content: center; }
+      #heroParallax { grid-area: auto; justify-self: center; }
+      .photo-shell { grid-area: auto; justify-self: center; margin-inline: auto; }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+      .stats { grid-template-columns: 1fr; }
+      .theme-btn { display: none; }
+    }
+
+    body[data-theme="lime"] {
+      --cyan: #AAFF00;
+      --lime: #00F5FF;
+      --border: rgba(170, 255, 0, 0.25);
+      --shadow-cyan: 0 0 24px rgba(170, 255, 0, 0.35);
+      --shadow-lime: 0 0 24px rgba(0, 245, 255, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="boot" id="bootScreen">
+    <pre id="bootText"></pre>
+    <div class="boot-progress">
+      <span id="bootPercent">0%</span>
+      <div class="boot-track"><div class="boot-fill" id="bootFill"></div></div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="logo">[ FATIMA-ZAHRA ]</a>
+      <ul class="nav-links" id="desktopNav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-btn mono" id="themeBtn">THEME</button>
+        <button class="menu-btn mono" id="menuBtn">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <section class="hero" id="hero">
+    <div class="hero-three" id="heroThree"></div>
+    <div id="heroParallax">
+      <p class="hero-label">HELLO, I'M</p>
+      <h1>Fatima-Zahra Boutil</h1>
+      <p class="typing-role" id="roleTyping"></p>
+      <p class="tagline">Developpeuse orientee pratique, avec une base solide en informatique, architecture interieure et realisation visuelle.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn" href="#contact">Contact Me</a>
+      </div>
+      <div class="hero-social">
+        <a class="social-pill" href="mailto:fatimazahraboutil9@gmail.com">Email</a>
+      </div>
+      <div class="hero-meta">
+        <span class="meta-chip">Casablanca, Maroc</span>
+        <span class="meta-chip">2eme annee Informatique</span>
+        <span class="meta-chip">Disponible pour collaboration</span>
+      </div>
+    </div>
+
+    <div class="photo-shell">
+      <div class="ring"></div>
+      <div class="ring-two"></div>
+      <div class="photo-frame">
+        <!-- REPLACE: put your photo file named
+             "your-photo.png" in the same folder
+             as index.html -->
+        <img src="your-photo.jpg" alt="Fatima-Zahra Boutil" class="profile-photo" id="profilePhoto" />
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="reveal">
+    <h2 class="section-title">$ cat about.txt</h2>
+    <article class="terminal-card">
+      <div class="terminal-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <div class="about-body">
+        <p class="typed-bio mono" id="typedBio"></p>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num" data-target="1">0</div>
+            <div class="stat-label">Years Exp</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-target="2">0</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-target="15">0</div>
+            <div class="stat-label">Technologies</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills" class="reveal">
+    <h2 class="section-title">$ ls skills/</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="badges">
+          <span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span>
+          <span class="badge">PHP</span><span class="badge">C</span><span class="badge">C++</span><span class="badge">Python</span>
+          <span class="badge">JSON</span><span class="badge">SQL</span><span class="badge">Bash</span><span class="badge">YAML</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Frameworks / Platforms</h3>
+        <div class="badges">
+          <span class="badge">WordPress</span><span class="badge">Spring Boot Initializr</span><span class="badge">Unity</span>
+          <span class="badge">Cisco</span><span class="badge">Wireshark</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools</h3>
+        <div class="badges">
+          <span class="badge">Eclipse</span><span class="badge">Visual Studio Code</span><span class="badge">Postman</span>
+          <span class="badge">Oracle VirtualBox</span><span class="badge">BI</span><span class="badge">Power BI</span>
+          <span class="badge">Pack Office</span><span class="badge">Montage video</span>
+          <span class="badge">Creation de prompts IA</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Databases</h3>
+        <div class="badges">
+          <span class="badge">BDD (modelisation, requetes)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <h2 class="section-title">$ git log --projects</h2>
+    <div class="projects-grid">
+      <article class="commit-card">
+        <p class="commit-head">commit a3f9b2c ------------------------</p>
+        <p class="commit-meta">Author: Fatima-Zahra Boutil</p>
+        <p class="commit-meta">Project: Assistance architecture interieure</p>
+        <div class="badges"><span class="badge">Plans</span><span class="badge">Rendus visuels</span><span class="badge">Documentation</span></div>
+        <p class="commit-desc">Assistance sur projets d'architecture interieure, plans, rendus visuels et documentation.</p>
+        <div class="commit-actions"><span class="disabled">Repository prive</span><span class="disabled">Demo privee</span></div>
+      </article>
+
+      <article class="commit-card">
+        <p class="commit-head">commit c8d7e10 ------------------------</p>
+        <p class="commit-meta">Author: Fatima-Zahra Boutil</p>
+        <p class="commit-meta">Project: Stage architecture - Bureau SIKA</p>
+        <div class="badges"><span class="badge">Architecture</span><span class="badge">Documentation</span></div>
+        <p class="commit-desc">Experience de stage en architecture (Bureau SIKA - Sara Khalil), realisee a Casablanca.</p>
+        <div class="commit-actions"><span class="disabled">Repository prive</span><span class="disabled">Demo privee</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <h2 class="section-title">$ cat experience.log</h2>
+    <div class="timeline">
+      <article class="timeline-item">
+        <p class="timeline-role">Stagiaire - Nabady</p>
+        <p class="timeline-date">Casablanca | juin 2026 - juin 2026</p>
+        <ul>
+          <li>Participation a des missions de stage a Casablanca.</li>
+        </ul>
+      </article>
+      <article class="timeline-item">
+        <p class="timeline-role">Stagiaire en architecture - Bureau SIKA (Sara Khalil)</p>
+        <p class="timeline-date">Casablanca | juin 2026 - juil. 2026</p>
+        <ul>
+          <li>Contribution a des projets d'architecture interieure.</li>
+          <li>Production de plans, rendus visuels et documentation.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="qr" class="reveal qr-wrap">
+    <div class="qr-card">
+      <div class="qr-ring"></div>
+      <h2 class="section-title" style="margin-bottom:0;">SCAN TO CONNECT</h2>
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=00F5FF&bgcolor=080810&data=mailto:fatimazahraboutil9@gmail.com" alt="QR code contact" />
+      <p class="mono" style="color:rgba(232,232,255,0.75)">> Ready to collaborate</p>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <h2 class="section-title">$ ping fatimazahraboutil9@gmail.com</h2>
+    <div class="contact-box">
+      <a href="mailto:fatimazahraboutil9@gmail.com" class="email-link">fatimazahraboutil9@gmail.com</a>
+      <div class="hero-social" style="justify-content:center;">
+        <a class="social-pill" href="mailto:fatimazahraboutil9@gmail.com">Email</a>
+      </div>
+      <p style="margin-top:0.8rem; color:rgba(232,232,255,0.72)">+212 624-499782</p>
+      <p style="color:rgba(232,232,255,0.72)">Lot Blad Aabed Nr 93, Dar Bouazza, Nouaceur, Casablanca</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>> Built with precision & passion <span class="cursor">_</span> <span id="year"></span></p>
+    <a href="#hero" class="to-top">^ top</a>
+  </footer>
+
+  <script src="https://unpkg.com/three@0.162.0/build/three.min.js"></script>
+  <script>
+    const bootLines = [
+      '> Initializing portfolio...',
+      '> Loading Fatima-Zahra Boutil v1.0...',
+      '> Status: READY [OK]'
+    ];
+    const bootText = document.getElementById('bootText');
+    const bootScreen = document.getElementById('bootScreen');
+    const bootFill = document.getElementById('bootFill');
+    const bootPercent = document.getElementById('bootPercent');
+
+    let line = 0;
+    const writeLine = () => {
+      if (line < bootLines.length) {
+        bootText.textContent += bootLines[line] + '\n';
+        line += 1;
+        const p = Math.round((line / bootLines.length) * 100);
+        bootFill.style.width = `${p}%`;
+        bootPercent.textContent = `${p}%`;
+        setTimeout(writeLine, 420);
+      }
+    };
+    writeLine();
+    setTimeout(() => bootScreen.classList.add('hidden'), 2500);
+
+    const roles = ['Developpeuse', 'Etudiante en informatique'];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    const roleEl = document.getElementById('roleTyping');
+
+    function typeRole() {
+      const current = roles[roleIndex];
+      roleEl.textContent = deleting ? current.slice(0, charIndex--) : current.slice(0, charIndex++);
+      if (!deleting && charIndex === current.length + 1) {
+        deleting = true;
+        setTimeout(typeRole, 1100);
+        return;
+      }
+      if (deleting && charIndex < 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+      }
+      setTimeout(typeRole, deleting ? 38 : 78);
+    }
+    typeRole();
+
+    const menuBtn = document.getElementById('menuBtn');
+    const themeBtn = document.getElementById('themeBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme === 'lime') document.body.setAttribute('data-theme', 'lime');
+    themeBtn.addEventListener('click', () => {
+      const next = document.body.getAttribute('data-theme') === 'lime' ? 'cyan' : 'lime';
+      if (next === 'lime') {
+        document.body.setAttribute('data-theme', 'lime');
+      } else {
+        document.body.removeAttribute('data-theme');
+      }
+      localStorage.setItem('portfolio-theme', next);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+
+    let bioStarted = false;
+    const bioObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !bioStarted) {
+          bioStarted = true;
+          const bio = 'Developpeuse basee a Casablanca, en 2eme annee informatique a College de Paris, avec une experience en architecture interieure et creation de contenus visuels.';
+          const bioEl = document.getElementById('typedBio');
+          let i = 0;
+          const t = setInterval(() => {
+            bioEl.textContent += bio[i] || '';
+            i += 1;
+            if (i > bio.length) clearInterval(t);
+          }, 18);
+
+          document.querySelectorAll('.stat-num').forEach(counter => {
+            const computedTechnologies = document.querySelectorAll('#skills .badge').length;
+            if (counter.parentElement && counter.parentElement.querySelector('.stat-label')?.textContent === 'Technologies') {
+              counter.dataset.target = String(computedTechnologies);
+            }
+            const target = Number(counter.dataset.target);
+            let n = 0;
+            const step = Math.max(1, Math.ceil(target / 35));
+            const timer = setInterval(() => {
+              n += step;
+              if (n >= target) {
+                counter.textContent = target;
+                clearInterval(timer);
+              } else {
+                counter.textContent = n;
+              }
+            }, 35);
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+
+    bioObserver.observe(document.getElementById('about'));
+
+    const sections = [...document.querySelectorAll('section[id]')];
+    const navLinks = [...document.querySelectorAll('.nav-links a')];
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -45% 0px' });
+    sections.forEach(section => navObserver.observe(section));
+
+    document.querySelectorAll('.commit-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        const rx = ((y / r.height) - 0.5) * -8;
+        const ry = ((x / r.width) - 0.5) * 10;
+        card.style.transform = `translateY(-6px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      card.addEventListener('mouseleave', () => card.style.transform = 'translateY(0)');
+    });
+
+    const heroParallax = document.getElementById('heroParallax');
+    let pointerX = 0;
+    let pointerY = 0;
+    window.addEventListener('mousemove', (e) => {
+      pointerX = (e.clientX / window.innerWidth - 0.5) * 12;
+      pointerY = (e.clientY / window.innerHeight - 0.5) * 12;
+    });
+    (function animateParallax() {
+      heroParallax.style.transform = `translate(${pointerX}px, ${pointerY}px)`;
+      requestAnimationFrame(animateParallax);
+    })();
+
+    function initHeroThree() {
+      if (!window.THREE) return;
+      const container = document.getElementById('heroThree');
+      if (!container) return;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.z = 10;
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      container.appendChild(renderer.domElement);
+
+      const pointsCount = 1500;
+      const coreGeometry = new THREE.BufferGeometry();
+      const corePositions = new Float32Array(pointsCount * 3);
+      for (let i = 0; i < pointsCount; i += 1) {
+        const r = 5 + Math.random() * 7;
+        const a = Math.random() * Math.PI * 2;
+        const h = (Math.random() - 0.5) * 5;
+        corePositions[i * 3] = Math.cos(a) * r;
+        corePositions[i * 3 + 1] = h;
+        corePositions[i * 3 + 2] = Math.sin(a) * r;
+      }
+      coreGeometry.setAttribute('position', new THREE.BufferAttribute(corePositions, 3));
+
+      const coreMaterial = new THREE.PointsMaterial({
+        size: 0.045,
+        color: '#00F5FF',
+        transparent: true,
+        opacity: 0.8
+      });
+      const coreParticles = new THREE.Points(coreGeometry, coreMaterial);
+      scene.add(coreParticles);
+
+      const outerGeometry = new THREE.BufferGeometry();
+      const outerPositions = new Float32Array(900 * 3);
+      for (let i = 0; i < 900; i += 1) {
+        const r = 8 + Math.random() * 6;
+        const a = Math.random() * Math.PI * 2;
+        const h = (Math.random() - 0.5) * 6;
+        outerPositions[i * 3] = Math.cos(a) * r;
+        outerPositions[i * 3 + 1] = h;
+        outerPositions[i * 3 + 2] = Math.sin(a) * r;
+      }
+      outerGeometry.setAttribute('position', new THREE.BufferAttribute(outerPositions, 3));
+      const outerMaterial = new THREE.PointsMaterial({
+        size: 0.03,
+        color: '#AAFF00',
+        transparent: true,
+        opacity: 0.38
+      });
+      const outerParticles = new THREE.Points(outerGeometry, outerMaterial);
+      scene.add(outerParticles);
+
+      const ringGeom = new THREE.TorusGeometry(3.2, 0.02, 16, 120);
+      const ringMat = new THREE.MeshBasicMaterial({ color: '#AAFF00', transparent: true, opacity: 0.5 });
+      const ring = new THREE.Mesh(ringGeom, ringMat);
+      ring.rotation.x = Math.PI / 2.8;
+      scene.add(ring);
+
+      const cursor = new THREE.Vector2(0, 0);
+      window.addEventListener('mousemove', (event) => {
+        cursor.x = (event.clientX / window.innerWidth) * 2 - 1;
+        cursor.y = -(event.clientY / window.innerHeight) * 2 + 1;
+      });
+
+      const onResize = () => {
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      };
+      window.addEventListener('resize', onResize);
+
+      const clock = new THREE.Clock();
+      let isRunning = true;
+      document.addEventListener('visibilitychange', () => {
+        isRunning = document.visibilityState === 'visible';
+      });
+
+      const animate = () => {
+        if (!isRunning) {
+          requestAnimationFrame(animate);
+          return;
+        }
+        const t = clock.getElapsedTime();
+        coreParticles.rotation.y = t * 0.06;
+        coreParticles.rotation.x = Math.sin(t * 0.25) * 0.1;
+        outerParticles.rotation.y = -t * 0.03;
+        outerParticles.rotation.z = t * 0.02;
+        ring.rotation.z = t * 0.2;
+        if (!reduceMotion) {
+          camera.position.x += (cursor.x * 0.7 - camera.position.x) * 0.04;
+          camera.position.y += (cursor.y * 0.4 - camera.position.y) * 0.04;
+          camera.lookAt(0, 0, 0);
+        }
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      };
+      animate();
+    }
+
+    initHeroThree();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
